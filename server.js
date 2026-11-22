@@ -67,6 +67,8 @@ http.createServer(async (req, res) => {
 
   const out = { ...CORS, 'Cache-Control': 'no-store' };
   const isPlaylist = /mpegurl|m3u/.test(type) || /\.m3u8?(\?|$)/i.test(finalUrl);
+  // ?raw=1 (admin playlist import): return the text exactly as the server sent it
+  if (self.searchParams.get('raw') && req.method === 'GET') { res.writeHead(up.status, { ...out, 'Content-Type': 'text/plain; charset=utf-8' }); return res.end(await up.text()) }
   if (isPlaylist && req.method === 'GET') {
     const body = await up.text();
     if (body.trimStart().startsWith('#EXTM3U')) {
