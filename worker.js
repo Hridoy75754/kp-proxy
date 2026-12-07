@@ -56,4 +56,4 @@ export default {
     rh.set('Cache-Control', 'no-store');
     return new Response(res.body, { status: res.status, headers: rh });
   },
-};
+}; 
